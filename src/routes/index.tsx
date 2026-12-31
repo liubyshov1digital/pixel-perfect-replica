@@ -148,7 +148,7 @@ function Home() {
               <div>
                 <small>ТВІЙ НАСТУПНИЙ?</small>
                 <strong>BMW M4 Competition</strong>
-                <span>Прокрути — оживи в 3D</span>
+                <span>Знайди своє авто з LUVE</span>
               </div>
               <ArrowUpRight size={17} />
             </div>

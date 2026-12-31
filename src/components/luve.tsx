@@ -23,7 +23,6 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import hero from "@/assets/luve-hero.asset.json";
-import { BackgroundDrive } from "@/components/background-drive";
 
 export const cars = [
   {
@@ -151,7 +150,6 @@ export function Footer() {
         </div>
         <small>© 2026 LUVE AVTO. Концепт нового досвіду.</small>
       </footer>
-      <BackgroundDrive />
     </>
   );
 }
