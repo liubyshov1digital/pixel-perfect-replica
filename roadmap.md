@@ -1,4 +1,5 @@
 # LUBE AVTO
+- [x] Smooth scroll-linked animation without delayed jumps; parameter matching verified on desktop/mobile with reload, reset and reduced motion.
 - [x] Add site-wide scroll reveals, staggered cards, subtle parallax and reading progress; verified page navigation, controls, mobile and reduced motion.
 - [x] Premium home, animated vehicle visual, catalog filters, cost preview, services and about pages.
 - [x] LUBE Гараж demo, email-only registration/sign-in and password recovery forms.

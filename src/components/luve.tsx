@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import hero from "@/assets/luve-hero.asset.json";
 import { ScrollMotion } from "@/components/scroll-motion";
+import { matchesCar } from "@/lib/catalog-search";
 
 export const cars = [
   {
@@ -32,6 +33,8 @@ export const cars = [
     year: 2022,
     engine: "3.0 л • Бензин",
     miles: "38 000 км",
+    mileage: 38000,
+    fuel: "Бензин",
     price: 48900,
     status: "У наявності",
     type: "Купе",
@@ -43,6 +46,8 @@ export const cars = [
     year: 2021,
     engine: "2.0 л • Бензин",
     miles: "52 000 км",
+    mileage: 52000,
+    fuel: "Бензин",
     price: 26900,
     status: "У дорозі",
     type: "Кросовер",
@@ -55,6 +60,8 @@ export const cars = [
     year: 2022,
     engine: "Електро • AWD",
     miles: "41 000 км",
+    mileage: 41000,
+    fuel: "Електро",
     price: 24500,
     status: "У наявності",
     type: "Седан",
@@ -191,24 +198,23 @@ export function Catalog({ full = false }: { full?: boolean }) {
   const body = ["Купе", "Седан", "Кросовер"].includes(search.body ?? "")
     ? search.body!
     : "Будь-який кузов";
-  const budget = search.budget === "До $30 000" ? search.budget : "Будь-який бюджет";
+  const budget = ["До $25 000", "До $30 000", "До $50 000"].includes(search.budget ?? "") ? search.budget! : "Будь-який бюджет";
+  const models = cars.filter((car) => brand === "Усі марки" || car.name.startsWith(brand + " ")).map((car) => car.name);
+  const model = models.includes(search.model ?? "") ? search.model! : "Усі моделі";
+  const year = ["2021", "2022"].includes(search.year ?? "") ? search.year! : "Будь-який рік";
+  const mileage = ["До 40 000 км", "До 60 000 км"].includes(search.mileage ?? "") ? search.mileage! : "Будь-який пробіг";
+  const fuel = ["Бензин", "Електро"].includes(search.fuel ?? "") ? search.fuel! : "Будь-яке паливо";
   const update = (
-    values: Partial<{ status: string; brand: string; body: string; budget: string }>,
+    values: Partial<{ status: string; brand: string; body: string; budget: string; model: string; year: string; mileage: string; fuel: string }>,
   ) =>
     navigate({ to: full ? "/catalog" : "/", search: { ...search, ...values }, resetScroll: false });
   const setStatus = (value: string) => update({ status: value });
-  const setBrand = (value: string) => update({ brand: value });
+  const setBrand = (value: string) => update({ brand: value, model: "Усі моделі" });
   const setBody = (value: string) => update({ body: value });
   const setBudget = (value: string) => update({ budget: value });
   const [saved, setSaved] = useState<string[]>([]);
   const [selected, setSelected] = useState<(typeof cars)[number] | null>(null);
-  const shown = cars.filter(
-    (c) =>
-      (status === "Усі автомобілі" || c.status === status) &&
-      (brand === "Усі марки" || c.name.startsWith(brand)) &&
-      (body === "Будь-який кузов" || c.type === body) &&
-      (budget === "Будь-який бюджет" || c.price <= 30000),
-  );
+  const shown = cars.filter((car) => matchesCar(car, { status, brand, body, budget, model, year, mileage, fuel }));
   return (
     <section id="catalog" className={"catalog-section " + (full ? "full-catalog" : "")}>
       <div className="section-label">
@@ -255,8 +261,12 @@ export function Catalog({ full = false }: { full?: boolean }) {
           label="Бюджет"
           value={budget}
           onChange={setBudget}
-          values={["Будь-який бюджет", "До $30 000"]}
+          values={["Будь-який бюджет", "До $25 000", "До $30 000", "До $50 000"]}
         />
+        <Picker label="Модель" value={model} onChange={(value) => update({ model: value })} values={["Усі моделі", ...models]} />
+        <Picker label="Рік випуску" value={year} onChange={(value) => update({ year: value })} values={["Будь-який рік", "2021", "2022"]} />
+        <Picker label="Пробіг" value={mileage} onChange={(value) => update({ mileage: value })} values={["Будь-який пробіг", "До 40 000 км", "До 60 000 км"]} />
+        <Picker label="Паливо" value={fuel} onChange={(value) => update({ fuel: value })} values={["Будь-яке паливо", "Бензин", "Електро"]} />
         <button
           className="reset-filters"
           onClick={() => {
@@ -267,6 +277,7 @@ export function Catalog({ full = false }: { full?: boolean }) {
           Скинути фільтри
         </button>
       </div>
+      <p className="sample-note" role="status">Знайдено авто: {shown.length} · Параметри застосовуються одразу</p>
       <div className="car-grid">
         {shown.map((c) => (
           <article className="car-card" key={c.id}>
