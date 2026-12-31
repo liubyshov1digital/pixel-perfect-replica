@@ -175,7 +175,7 @@ button {
 }
 .garage-button:hover {
   border-color: var(--primary);
-  color: var(--primary);
+  color: var(--foreground);
 }
 .mobile-menu {
   display: none;
@@ -283,7 +283,6 @@ button {
 }
 .primary-button:hover {
   box-shadow: 0 0 25px var(--soft-glow);
-  transform: translateY(-2px);
 }
 .outline-button {
   border: 1px solid var(--border);
@@ -292,6 +291,46 @@ button {
 }
 .outline-button:hover {
   border-color: var(--foreground);
+}
+.primary-button,
+.outline-button,
+.garage-button,
+.telegram-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.button-ink {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(1.4px);
+  transition: opacity 0.35s;
+}
+.inking > .button-ink {
+  opacity: 1;
+}
+.primary-button:active:not(:disabled),
+.outline-button:active:not(:disabled),
+.garage-button:active,
+.telegram-button:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-ink {
+    display: none;
+  }
+  .primary-button:active:not(:disabled),
+  .outline-button:active:not(:disabled),
+  .garage-button:active,
+  .telegram-button:active {
+    transform: none;
+  }
 }
 .hero-proof {
   display: flex;

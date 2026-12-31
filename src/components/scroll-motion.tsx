@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
+import { initInk } from "@/lib/button-ink";
 
 const REVEALS = [
   ".section-label",
@@ -27,6 +28,8 @@ const REVEALS = [
 export function ScrollMotion() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const progress = useRef<HTMLDivElement>(null);
+
+  useEffect(() => initInk(), [pathname]);
 
   useEffect(() => {
     const main = document.querySelector("main");
