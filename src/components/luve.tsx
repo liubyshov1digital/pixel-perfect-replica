@@ -23,6 +23,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import hero from "@/assets/luve-hero.asset.json";
+import studioLogo from "@/assets/liubyshov-digital-logo.png.asset.json";
 import { ScrollMotion } from "@/components/scroll-motion";
 import { matchesCar } from "@/lib/catalog-search";
 
@@ -159,7 +160,23 @@ export function Footer() {
           <Link to="/services">Послуги</Link>
           <Link to="/garage">LUBE Гараж</Link>
         </div>
-        <small>© 2026 LUBE AVTO. Концепт нового досвіду.</small>
+        <div className="footer-credit-row">
+          <small>© 2026 LUBE AVTO. Концепт нового досвіду.</small>
+          <a
+            className="studio-credit"
+            href="https://liubyshov.online/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Сайт розроблено LIUBYSHOV DIGITAL — замовити розробку сайту"
+            title="LIUBYSHOV DIGITAL — розробка сайтів"
+          >
+            <span className="studio-credit-text">
+              <span>Сайт розроблено</span>
+              <strong>LIUBYSHOV DIGITAL</strong>
+            </span>
+            <img src={studioLogo.url} alt="Логотип LIUBYSHOV DIGITAL" width={44} height={24} loading="lazy" />
+          </a>
+        </div>
       </footer>
     </>
   );
