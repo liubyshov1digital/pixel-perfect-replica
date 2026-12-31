@@ -310,6 +310,11 @@ button {
   width: 13px;
 }
 .hero-car {
+  --bmw-brightness: 0.95;
+  --bmw-lights: 1;
+  --bmw-x: 0px;
+  --bmw-y: 0px;
+  --bmw-scale: 1;
   position: absolute;
   width: 850px;
   max-width: 75%;
@@ -319,8 +324,16 @@ button {
   z-index: 2;
   pointer-events: none;
 }
-.hero-car > img {
+.bmw-image-stage {
+  position: relative;
   width: 100%;
+  aspect-ratio: 1366 / 768;
+  transform-origin: 65% 55%;
+  transform: translate(var(--bmw-x), var(--bmw-y)) scale(var(--bmw-scale));
+}
+.bmw-image-stage > img {
+  width: 100%;
+  height: auto;
   display: block;
   mask-image: linear-gradient(
     to bottom,
@@ -329,7 +342,42 @@ button {
     oklch(0 0 0) 75%,
     transparent 100%
   );
-  filter: brightness(0.88);
+}
+.bmw-image-stage > img:first-child {
+  filter: brightness(var(--bmw-brightness));
+}
+.bmw-headlight {
+  position: absolute;
+  inset: 0;
+  opacity: var(--bmw-lights);
+  filter: brightness(1.5) drop-shadow(0 0 5px #d1efff);
+}
+.bmw-headlight-near {
+  clip-path: polygon(26% 44%, 42% 41%, 41% 47%, 27% 49%);
+}
+.bmw-headlight-far {
+  clip-path: polygon(12% 42%, 14% 42%, 15% 48%, 12% 48%);
+}
+.bmw-light-halo {
+  position: absolute;
+  inset: 0;
+  opacity: var(--bmw-lights);
+  background:
+    radial-gradient(ellipse 7% 4% at 35% 45%, #d1efff40, transparent),
+    radial-gradient(ellipse 3% 4% at 13% 45%, #d1efff30, transparent);
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-car {
+    --bmw-brightness: 0.14;
+    --bmw-lights: 0;
+    --bmw-x: 90px;
+    --bmw-y: -16px;
+    --bmw-scale: 0.88;
+  }
+  .hero-car .car-annotation {
+    opacity: 0;
+  }
 }
 .car-annotation {
   position: absolute;
@@ -1554,9 +1602,6 @@ h2 > span {
     right: -18%;
     width: 630px;
     max-width: 135%;
-  }
-  .hero-car > img {
-    filter: brightness(0.95);
   }
   .car-annotation {
     right: 22%;

@@ -51,6 +51,31 @@ function Home() {
       if (cancelled) return;
       g.gsap.registerPlugin(s.ScrollTrigger);
       const ctx = g.gsap.context(() => {
+        const entrance = g.gsap.timeline({
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "+=420",
+            pin: true,
+            scrub: 0.65,
+            anticipatePin: 1,
+          },
+        });
+        entrance
+          .to(".hero-car", { "--bmw-lights": 1, duration: 0.28, ease: "power2.out" }, 0)
+          .to(".hero-car", { "--bmw-brightness": 0.95, duration: 0.7, ease: "power2.inOut" }, 0.12)
+          .to(
+            ".hero-car",
+            {
+              "--bmw-x": "0px",
+              "--bmw-y": "0px",
+              "--bmw-scale": 1,
+              duration: 0.72,
+              ease: "power2.inOut",
+            },
+            0.22,
+          )
+          .to(".car-annotation", { opacity: 1, duration: 0.2 }, 0.8);
         g.gsap.to(".hero-proof", {
           x: -80,
           opacity: 0,
@@ -135,20 +160,39 @@ function Home() {
             </div>
           </div>
           <div className="hero-car">
-            <img
-              src={hero.url}
-              alt="BMW M4 Competition у графітовому кольорі"
-              width={1536}
-              height={1024}
-              fetchPriority="high"
-              data-testid="bmw-original"
-            />
+            <div className="bmw-image-stage" data-testid="bmw-image-stage">
+              <img
+                src={hero.url}
+                alt="BMW M4 Competition у графітовому кольорі"
+                width={1366}
+                height={768}
+                fetchPriority="high"
+                data-testid="bmw-original"
+              />
+              <img
+                className="bmw-headlight bmw-headlight-near"
+                src={hero.url}
+                alt=""
+                aria-hidden="true"
+                width={1366}
+                height={768}
+              />
+              <img
+                className="bmw-headlight bmw-headlight-far"
+                src={hero.url}
+                alt=""
+                aria-hidden="true"
+                width={1366}
+                height={768}
+              />
+              <span className="bmw-light-halo" aria-hidden="true" />
+            </div>
             <div className="car-annotation">
               <span className="annotation-point" />
               <div>
                 <small>ТВІЙ НАСТУПНИЙ?</small>
                 <strong>BMW M4 Competition</strong>
-                <span>Знайди своє авто з LUVE</span>
+                <span>Гортай — увімкни характер</span>
               </div>
               <ArrowUpRight size={17} />
             </div>
