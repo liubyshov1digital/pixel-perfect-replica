@@ -23,6 +23,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import hero from "@/assets/luve-hero.asset.json";
+import { ScrollMotion } from "@/components/scroll-motion";
 
 export const cars = [
   {
@@ -136,6 +137,7 @@ export function Header() {
 export function Footer() {
   return (
     <>
+      <ScrollMotion />
       <footer className="footer">
         <div>
           <Link to="/">
