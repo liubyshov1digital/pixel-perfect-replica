@@ -23,6 +23,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import hero from "@/assets/luve-hero.asset.json";
+import { BackgroundDrive } from "@/components/background-drive";
 
 export const cars = [
   {
@@ -135,20 +136,23 @@ export function Header() {
 }
 export function Footer() {
   return (
-    <footer className="footer">
-      <div>
-        <Link to="/">
-          <Brand />
-        </Link>
-        <p>Твоє авто. Твоя історія. Наш маршрут.</p>
-      </div>
-      <div className="footer-links">
-        <Link to="/catalog">Автомобілі</Link>
-        <Link to="/services">Послуги</Link>
-        <Link to="/garage">LUVE Гараж</Link>
-      </div>
-      <small>© 2026 LUVE AVTO. Концепт нового досвіду.</small>
-    </footer>
+    <>
+      <footer className="footer">
+        <div>
+          <Link to="/">
+            <Brand />
+          </Link>
+          <p>Твоє авто. Твоя історія. Наш маршрут.</p>
+        </div>
+        <div className="footer-links">
+          <Link to="/catalog">Автомобілі</Link>
+          <Link to="/services">Послуги</Link>
+          <Link to="/garage">LUVE Гараж</Link>
+        </div>
+        <small>© 2026 LUVE AVTO. Концепт нового досвіду.</small>
+      </footer>
+      <BackgroundDrive />
+    </>
   );
 }
 export function Picker({

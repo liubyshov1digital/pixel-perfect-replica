@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 @theme inline {
   --font-sans: "Manrope", sans-serif;
+  --font-display: "Unbounded", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -1866,5 +1868,130 @@ h2 > span {
   *:after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* LIUBYSHOV typography: display, body and technical labels. */
+h1,
+h2,
+.hero-savings strong,
+.calc-total strong,
+.journey-step > span {
+  font-family: var(--font-display);
+}
+.hero-copy h1 {
+  font-size: clamp(40px, 5.25vw, 78px);
+  letter-spacing: -3px;
+  line-height: 1.13;
+}
+h2 {
+  font-size: 36px;
+  letter-spacing: -1.5px;
+}
+.hero-edition,
+.section-code,
+.hero-page,
+.scan-corner,
+.eyebrow,
+.verified {
+  font-family: var(--font-mono);
+}
+.background-drive-host {
+  position: relative;
+  isolation: isolate;
+}
+.background-drive-host > :not(.background-drive) {
+  position: relative;
+  z-index: 1;
+}
+.background-drive {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  contain: paint;
+}
+.background-vehicle {
+  position: absolute;
+  width: min(65%, 780px);
+  top: 9%;
+  left: 0;
+  opacity: 0.2;
+  will-change: transform;
+}
+.background-vehicle img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.65) brightness(0.8);
+  mask-image: radial-gradient(ellipse 48% 33% at 50% 48%, var(--foreground) 38%, transparent 100%);
+}
+.background-car-facing-right {
+  transform: scaleX(-1);
+}
+.background-road-glow {
+  position: absolute;
+  bottom: 22%;
+  left: 12%;
+  width: 72%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  box-shadow: 0 0 22px 6px var(--soft-glow);
+}
+.closing-cta .background-vehicle {
+  top: -65%;
+  opacity: 0.26;
+}
+.scan-section .background-vehicle {
+  top: 15%;
+  opacity: 0.13;
+}
+.garage-banner .background-vehicle {
+  top: 2%;
+  opacity: 0.12;
+}
+@media (max-width: 1050px) {
+  .hero-copy h1 {
+    font-size: 52px;
+    letter-spacing: -2px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-copy h1 {
+    font-size: clamp(26px, 7.7vw, 43px);
+    letter-spacing: -1.7px;
+  }
+  .section-heading h2,
+  h2,
+  .scan-copy h2,
+  .calculator-section h2,
+  .faq-section h2 {
+    font-size: 27px;
+  }
+  .garage-banner h2 {
+    font-size: 24px;
+  }
+  .closing-cta h2 {
+    font-size: 35px;
+  }
+  .background-vehicle {
+    width: 100%;
+    top: 6%;
+    opacity: 0.17;
+  }
+  .closing-cta .background-vehicle {
+    top: 0;
+  }
+  .page-intro h1 {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .background-vehicle {
+    will-change: auto;
+    opacity: 0.09;
+    left: 20%;
   }
 }

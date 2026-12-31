@@ -31,10 +31,10 @@
     },
     {
       "capability": "3D interaction and source brand font",
-      "source": "User brief",
-      "outcome": "GSAP image concept and Manrope fallback",
-      "status": "pending",
-      "next_action": "Suitable 3D vehicle model and LIUBYSHOV DIGITAL reference URL/font required"
+      "source": "User brief and https://liubyshov.online/",
+      "outcome": "Verified source typography and alternating GSAP background-image vehicle across sections; full 3D remains separate",
+      "status": "partial",
+      "next_action": "Suitable 3D vehicle model for true camera rotation, UI displacement and parking; current background animation verified"
     }
   ]
 }

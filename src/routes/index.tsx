@@ -52,10 +52,17 @@ function Home() {
       g.gsap.registerPlugin(s.ScrollTrigger);
       const ctx = g.gsap.context(() => {
         g.gsap.to(".hero-car", {
-          y: 70,
-          x: 45,
-          scale: 0.93,
-          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 },
+          y: 95,
+          x: () => -Math.min(window.innerWidth * 0.2, 230),
+          rotation: -3,
+          scale: 0.84,
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
         });
         g.gsap.to(".hero-proof", {
           x: -80,
