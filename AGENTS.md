@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- The site uses TanStack Start, shared LUVE UI in src/components/luve.tsx and semantic dark/neon tokens in src/styles.css; keep source-site integrations distinct from clearly marked demo data so simulated auction and tracking information never looks live.
+- The car concept currently uses an editorial generated image with GSAP scroll transforms, not a real 3D vehicle; any later Three.js rendering work must consult the 3d-game skill to avoid performance and rendering traps.

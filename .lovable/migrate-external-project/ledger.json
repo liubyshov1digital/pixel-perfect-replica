@@ -1,0 +1,40 @@
+{
+  "source": "https://lubeavto.com.ua/",
+  "capabilities": [
+    {
+      "capability": "Public website and vehicle catalog",
+      "source": "Published site",
+      "outcome": "Recreate under LUVE AVTO",
+      "status": "verified_preview",
+      "next_action": "Import real catalog records"
+    },
+    {
+      "capability": "Customer accounts, auctions, Carfax, tracking, calculator",
+      "source": "Public car-auctions page",
+      "outcome": "Recreate UI and new accounts; external data needs source access",
+      "status": "partial",
+      "next_action": "Email sign-in forms implemented; recipient confirmation and original integration access needed"
+    },
+    {
+      "capability": "Original records and auth identities",
+      "source": "Not exported",
+      "outcome": "Preserve on import",
+      "status": "pending",
+      "next_action": "Request sanitized application and user exports"
+    },
+    {
+      "capability": "Telegram bot",
+      "source": "User requested",
+      "outcome": "Navigation link",
+      "status": "pending",
+      "next_action": "User deferred bot creation; button displays coming soon"
+    },
+    {
+      "capability": "3D interaction and source brand font",
+      "source": "User brief",
+      "outcome": "GSAP image concept and Manrope fallback",
+      "status": "pending",
+      "next_action": "Suitable 3D vehicle model and LIUBYSHOV DIGITAL reference URL/font required"
+    }
+  ]
+}
