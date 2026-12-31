@@ -2,8 +2,10 @@ import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
-import carModel from "@/assets/models/sports-car.glb.asset.json";
-import type { DrivePose } from "@/lib/drive-path";
+import { Bloom, EffectComposer, ToneMapping } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
+import carModel from "@/assets/models/bmw-m4.glb.asset.json";
+import { bmwReveal, type DrivePose } from "@/lib/drive-path";
 
 /** Feel of the car's motion: higher follows the scroll more tightly. */
 const FOLLOW = 5;
@@ -20,8 +22,9 @@ function useCar() {
     const car = scene.clone(true);
     car.traverse((node) => {
       if (!(node instanceof THREE.Mesh)) return;
+      node.castShadow = true;
       const source = node.material as THREE.MeshStandardMaterial;
-      if (source.name === "Glass") {
+      if (source.name.includes("Glass")) {
         node.material = new THREE.MeshStandardMaterial({
           color: "#07120d",
           metalness: 1,
@@ -34,6 +37,12 @@ function useCar() {
       }
       const paint = source.clone();
       paint.envMapIntensity = 1.5;
+      if (source.name.includes("Body")) {
+        paint.color.set("#353b40");
+        paint.metalness = 0.85;
+        paint.roughness = 0.24;
+      }
+      if (paint instanceof THREE.MeshPhysicalMaterial) paint.transmission = 0;
       node.material = paint;
     });
     const holder = new THREE.Group();
@@ -83,6 +92,7 @@ function Car({ getPose, still, onReady }: StageProps & { onReady: () => void }) 
   const invalidate = useThree((state) => state.invalidate);
   const gl = useThree((state) => state.gl);
   const stage = useMemo(() => gl.domElement.closest<HTMLElement>(".car-stage"), [gl]);
+  const photograph = useMemo(() => document.querySelector<HTMLElement>("[data-testid='bmw-original']"), []);
 
   useEffect(() => {
     const wake = () => invalidate();
@@ -119,8 +129,14 @@ function Car({ getPose, still, onReady }: StageProps & { onReady: () => void }) 
     group.scale.setScalar(group.scale.x + (scale - group.scale.x) * follow);
     turner.rotation.y += (yaw - turner.rotation.y) * steering;
     const opacity = Number(stage?.style.opacity || 0);
-    const nextOpacity = snap ? pose.opacity : opacity + (pose.opacity - opacity) * follow;
-    if (stage) stage.style.opacity = nextOpacity.toFixed(3);
+    const reveal = bmwReveal(pose.blend, still);
+    const targetOpacity = pose.opacity * reveal;
+    const nextOpacity = snap ? targetOpacity : opacity + (targetOpacity - opacity) * follow;
+    if (stage) {
+      stage.style.opacity = nextOpacity.toFixed(3);
+      stage.dataset["bmwReveal"] = reveal.toFixed(3);
+    }
+    if (photograph) photograph.style.opacity = (1 - reveal).toFixed(3);
     if (!placed.current) {
       placed.current = true;
       onReady();
@@ -130,7 +146,7 @@ function Car({ getPose, still, onReady }: StageProps & { onReady: () => void }) 
       Math.abs(y - group.position.y) > 0.002 ||
       Math.abs(scale - group.scale.x) > 0.002 ||
       Math.abs(yaw - turner.rotation.y) > 0.002 ||
-      Math.abs(pose.opacity - nextOpacity) > 0.01;
+      Math.abs(targetOpacity - nextOpacity) > 0.01;
     if (!still && (moving || idle > 0.01)) invalidate();
   });
 
@@ -138,6 +154,10 @@ function Car({ getPose, still, onReady }: StageProps & { onReady: () => void }) 
     <group ref={rig} rotation-x={PITCH} scale={0.001}>
       <group ref={steer}>
         <primitive object={car} />
+        <mesh rotation-x={-Math.PI / 2} position-y={-0.003} receiveShadow>
+          <planeGeometry args={[1.6, 0.85]} />
+          <shadowMaterial transparent opacity={0.3} />
+        </mesh>
         <mesh rotation-x={-Math.PI / 2} position-y={0.004} scale={[1.55, 0.95, 1]}>
           <planeGeometry />
           <meshBasicMaterial
@@ -166,12 +186,16 @@ export default function CarStage({ getPose, still }: StageProps) {
       ref={wrapper}
     >
       <Canvas
+        shadows
         frameloop="demand"
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         camera={{ fov: 22, position: [0, 0, 12], near: 1, far: 30 }}
       >
-        <directionalLight position={[3, 6, 5]} intensity={1.6} />
+        <directionalLight position={[3, 6, 5]} intensity={1.6} castShadow
+          shadow-mapSize={[1024, 1024]} shadow-normalBias={0.025}
+          shadow-camera-left={-8} shadow-camera-right={8}
+          shadow-camera-top={8} shadow-camera-bottom={-8} />
         <directionalLight position={[-5, 2, -3]} intensity={0.7} color={NEON} />
         <Environment resolution={256} frames={1}>
           <color attach="background" args={["#050606"]} />
@@ -208,6 +232,10 @@ export default function CarStage({ getPose, still }: StageProps) {
             onReady={() => wrapper.current?.setAttribute("data-scene-ready", "true")}
           />
         </Suspense>
+        <EffectComposer multisampling={0}>
+          <Bloom luminanceThreshold={1} intensity={0.15} mipmapBlur />
+          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+        </EffectComposer>
       </Canvas>
     </div>
   );

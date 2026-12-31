@@ -39,6 +39,11 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
+/** Keep the original BMW at rest; reveal the real BMW during the first scroll departure. */
+export function bmwReveal(blend: number, still: boolean): number {
+  return still ? 0 : smooth(clamp01(blend / 0.55));
+}
+
 /** The second block of the page (index 0 here) runs left to right, the next one back, and so on. */
 export function directionForBlock(index: number): "left-to-right" | "right-to-left" {
   return index % 2 === 0 ? "left-to-right" : "right-to-left";

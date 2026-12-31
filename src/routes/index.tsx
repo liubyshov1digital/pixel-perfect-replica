@@ -135,12 +135,20 @@ function Home() {
             </div>
           </div>
           <div className="hero-car">
+            <img
+              src={hero.url}
+              alt="BMW M4 Competition у графітовому кольорі"
+              width={1536}
+              height={1024}
+              fetchPriority="high"
+              data-testid="bmw-original"
+            />
             <div className="car-annotation">
               <span className="annotation-point" />
               <div>
                 <small>ТВІЙ НАСТУПНИЙ?</small>
-                <strong>Американська класика</strong>
-                <span>3D-модель • концепт</span>
+                <strong>BMW M4 Competition</strong>
+                <span>Прокрути — оживи в 3D</span>
               </div>
               <ArrowUpRight size={17} />
             </div>

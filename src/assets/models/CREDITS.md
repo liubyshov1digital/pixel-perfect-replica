@@ -1,1 +1,2 @@
 - sports-car.glb — "Toy Car" by Guido Odendahl and Eric Chadwick, Khronos glTF-Sample-Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar), CC0-1.0. Fabric base removed, body repainted graphite.
+- bmw-m4.glb — "BMW M4 Competition - Modified" by Seatla Morake, https://www.blendkit.com/asset-gallery-detail/7bfdea2a-0f40-4f82-80bf-e6e0ac12e8e9/, CC0 (verified in source API as cc_zero). Optimized with meshopt and 1K WebP textures; graphite paint for LUVE AVTO.
