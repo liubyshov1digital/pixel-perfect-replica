@@ -4,13 +4,13 @@ import { Header, Footer } from "@/components/luve";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Про LUVE — LUVE AVTO" },
+      { title: "Про LUBE — LUBE AVTO" },
       {
         name: "description",
         content:
-          "LUVE AVTO — новий досвід покупки автомобілів зі США. Прозорість, перевірка та повний супровід.",
+          "LUBE AVTO — новий досвід покупки автомобілів зі США. Прозорість, перевірка та повний супровід.",
       },
-      { property: "og:title", content: "Про LUVE AVTO" },
+      { property: "og:title", content: "Про LUBE AVTO" },
       { property: "og:description", content: "Не просто приганяємо. Закохуємо в авто." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,7 +25,7 @@ function About() {
       <main>
         <div className="page-intro">
           <span className="eyebrow">
-            <span className="green-dot" /> ЗНАЙОМСТВО З LUVE
+            <span className="green-dot" /> ЗНАЙОМСТВО З LUBE
           </span>
           <h1>
             Не просто приганяємо.
@@ -33,7 +33,7 @@ function About() {
             Закохуємо в авто.
           </h1>
           <p>
-            LUVE AVTO — концепт нового автомобільного досвіду на основі структури «Любе Авто». Ми
+            LUBE AVTO — концепт нового автомобільного досвіду на основі структури «Любе Авто». Ми
             збираємо підбір, перевірку, доставку та супровід в один зрозумілий маршрут.
           </p>
           <Link className="primary-button" to="/catalog">
@@ -54,7 +54,7 @@ function About() {
             },
             {
               Icon: Heart,
-              t: "Твій LUVE Гараж",
+              t: "Твій LUBE Гараж",
               d: "Твої авто та документи поруч. Без пошуку по десятках чатів.",
             },
           ].map((s) => (

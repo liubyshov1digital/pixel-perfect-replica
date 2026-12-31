@@ -5,9 +5,9 @@ import { Header, Footer } from "@/components/luve";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Відновити пароль — LUVE Гараж" },
-      { name: "description", content: "Безпечно віднови доступ до LUVE Гараж." },
-      { property: "og:title", content: "Відновити доступ — LUVE AVTO" },
+      { title: "Відновити пароль — LUBE Гараж" },
+      { name: "description", content: "Безпечно віднови доступ до LUBE Гараж." },
+      { property: "og:title", content: "Відновити доступ — LUBE AVTO" },
       { property: "og:description", content: "Новий пароль для твого гаража." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -87,7 +87,7 @@ function Reset() {
             </p>
           )}
           <Link className="text-link" to="/garage">
-            Повернутися в LUVE Гараж ↗
+            Повернутися в LUBE Гараж ↗
           </Link>
         </div>
       </main>

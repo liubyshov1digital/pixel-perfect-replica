@@ -73,10 +73,10 @@ export function GarageAuth({
       <DialogContent>
         <DialogTitle>
           {mode === "signup"
-            ? "Створи свій LUVE Гараж"
+            ? "Створи свій LUBE Гараж"
             : mode === "reset"
               ? "Віднови доступ"
-              : "З поверненням у LUVE Гараж"}
+              : "З поверненням у LUBE Гараж"}
         </DialogTitle>
         <DialogDescription>
           Тільки email і пароль. Без додаткової анкети. Демо-маршрут не є твоїм замовленням.

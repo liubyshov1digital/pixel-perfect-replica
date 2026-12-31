@@ -19,13 +19,13 @@ export const Route = createFileRoute("/")({
   validateSearch: catalogSearch,
   head: () => ({
     meta: [
-      { title: "LUVE AVTO — Твоє авто зі США. Без зайвого." },
+      { title: "LUBE AVTO — Твоє авто зі США. Без зайвого." },
       {
         name: "description",
         content:
-          "Знайдемо, перевіримо та доставимо твоє авто зі США під ключ. Автомобілі в наявності, прозора вартість і LUVE Гараж.",
+          "Знайдемо, перевіримо та доставимо твоє авто зі США під ключ. Автомобілі в наявності, прозора вартість і LUBE Гараж.",
       },
-      { property: "og:title", content: "LUVE AVTO — Твоє авто зі США." },
+      { property: "og:title", content: "LUBE AVTO — Твоє авто зі США." },
       {
         property: "og:description",
         content: "Від аукціону до твоїх ключів. Новий автомобільний досвід.",
@@ -51,31 +51,12 @@ function Home() {
       if (cancelled) return;
       g.gsap.registerPlugin(s.ScrollTrigger);
       const ctx = g.gsap.context(() => {
-        const entrance = g.gsap.timeline({
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "+=420",
-            pin: true,
-            scrub: 0.65,
-            anticipatePin: 1,
-          },
+        g.gsap.to(".hero-car", {
+          y: 70,
+          x: 45,
+          scale: 0.93,
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 },
         });
-        entrance
-          .to(".hero-car", { "--bmw-lights": 1, duration: 0.28, ease: "power2.out" }, 0)
-          .to(".hero-car", { "--bmw-brightness": 0.95, duration: 0.7, ease: "power2.inOut" }, 0.12)
-          .to(
-            ".hero-car",
-            {
-              "--bmw-x": "0px",
-              "--bmw-y": "0px",
-              "--bmw-scale": 1,
-              duration: 0.72,
-              ease: "power2.inOut",
-            },
-            0.22,
-          )
-          .to(".car-annotation", { opacity: 1, duration: 0.2 }, 0.8);
         g.gsap.to(".hero-proof", {
           x: -80,
           opacity: 0,
@@ -160,39 +141,20 @@ function Home() {
             </div>
           </div>
           <div className="hero-car">
-            <div className="bmw-image-stage" data-testid="bmw-image-stage">
-              <img
-                src={hero.url}
-                alt="BMW M4 Competition у графітовому кольорі"
-                width={1366}
-                height={768}
-                fetchPriority="high"
-                data-testid="bmw-original"
-              />
-              <img
-                className="bmw-headlight bmw-headlight-near"
-                src={hero.url}
-                alt=""
-                aria-hidden="true"
-                width={1366}
-                height={768}
-              />
-              <img
-                className="bmw-headlight bmw-headlight-far"
-                src={hero.url}
-                alt=""
-                aria-hidden="true"
-                width={1366}
-                height={768}
-              />
-              <span className="bmw-light-halo" aria-hidden="true" />
-            </div>
+            <img
+              src={hero.url}
+              alt="BMW M4 Competition у графітовому кольорі"
+              width={1366}
+              height={768}
+              fetchPriority="high"
+              data-testid="bmw-original"
+            />
             <div className="car-annotation">
               <span className="annotation-point" />
               <div>
                 <small>ТВІЙ НАСТУПНИЙ?</small>
                 <strong>BMW M4 Competition</strong>
-                <span>Гортай — увімкни характер</span>
+                <span>2022 • 3.0 TwinPower Turbo</span>
               </div>
               <ArrowUpRight size={17} />
             </div>
@@ -247,7 +209,7 @@ function Home() {
           <div className="scan-visual">
             <img src={hero.url} alt="Віртуальна перевірка автомобіля" loading="lazy" />
             <div className="scan-beam" />
-            <span className="scan-corner">LUVE SCAN / 100%</span>
+            <span className="scan-corner">LUBE SCAN / 100%</span>
             <span className="scan-check check-one">
               <Check size={13} />
               CARFAX
@@ -309,7 +271,7 @@ function Home() {
           </div>
           <div className="calculator-card">
             <span className="eyebrow">
-              LUVE CALCULATOR <span className="live-label">DEMO</span>
+              LUBE CALCULATOR <span className="live-label">DEMO</span>
             </span>
             <label htmlFor="price">Вартість лота на аукціоні, $</label>
             <div className="price-input">
@@ -360,7 +322,7 @@ function Home() {
               <span>Ми — все інше.</span>
             </h2>
             <Link className="text-link" to="/garage">
-              Стежити в LUVE Гараж <ArrowUpRight size={18} />
+              Стежити в LUBE Гараж <ArrowUpRight size={18} />
             </Link>
           </div>
           <div className="journey-grid">
@@ -399,7 +361,7 @@ function Home() {
             <h2>
               Це не кабінет.
               <br />
-              Це твій <em>LUVE Гараж.</em>
+              Це твій <em>LUBE Гараж.</em>
             </h2>
             <p>
               Обрані авто, документи, доставка та твій менеджер.
@@ -412,10 +374,10 @@ function Home() {
           </div>
           <div className="garage-preview">
             <div className="preview-top">
-              <span className="green-dot" /> МІЙ LUVE ГАРАЖ <span>↗</span>
+              <span className="green-dot" /> МІЙ LUBE ГАРАЖ <span>↗</span>
             </div>
             <div className="preview-car">
-              <img src={hero.url} alt="Демо автомобіль у LUVE Гараж" loading="lazy" />
+              <img src={hero.url} alt="Демо автомобіль у LUBE Гараж" loading="lazy" />
               <div>
                 <small>МОЯ НАСТУПНА ІСТОРІЯ</small>
                 <strong>BMW M4 Competition</strong>
@@ -457,7 +419,7 @@ function Home() {
               },
               {
                 q: "Як я можу стежити за доставкою?",
-                a: "У LUVE Гараж зібрані етапи маршруту, фотографії та документи. В цьому концепті показано демо-доставку; реальний трекінг буде підключено окремо.",
+                a: "У LUBE Гараж зібрані етапи маршруту, фотографії та документи. В цьому концепті показано демо-доставку; реальний трекінг буде підключено окремо.",
               },
               {
                 q: "Чи можна купити авто вже в Україні?",

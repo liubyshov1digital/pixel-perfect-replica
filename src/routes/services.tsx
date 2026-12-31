@@ -4,13 +4,13 @@ import { Header, Footer } from "@/components/luve";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Послуги під ключ — LUVE AVTO" },
+      { title: "Послуги під ключ — LUBE AVTO" },
       {
         name: "description",
         content:
           "Підбір на аукціонах, перевірка Carfax, доставка, розмитнення, ремонт і сертифікація автомобіля.",
       },
-      { property: "og:title", content: "Послуги — LUVE AVTO" },
+      { property: "og:title", content: "Послуги — LUBE AVTO" },
       { property: "og:description", content: "Всі етапи від аукціону до ключів в одному місці." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,7 +30,7 @@ function Services() {
           <h1>Твоє авто. Наші турботи.</h1>
           <p>
             Один маршрут замість десятка підрядників. Від першого лота до готового автомобіля — все
-            в LUVE.
+            в LUBE.
           </p>
         </div>
         <div className="services-grid">
@@ -48,7 +48,7 @@ function Services() {
             {
               Icon: Ship,
               t: "Доставка та логістика",
-              d: "Від аукціону до порту та України. Етапи доставки й документи у твоєму LUVE Гараж.",
+              d: "Від аукціону до порту та України. Етапи доставки й документи у твоєму LUBE Гараж.",
             },
             {
               Icon: FileCheck,
@@ -71,7 +71,7 @@ function Services() {
               <h2>{s.t}</h2>
               <p>{s.d}</p>
               <Link className="text-link" to="/garage">
-                Обговорити в LUVE Гараж <ArrowUpRight size={17} />
+                Обговорити в LUBE Гараж <ArrowUpRight size={17} />
               </Link>
             </article>
           ))}

@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "LUVE AVTO" },
+      { title: "LUBE AVTO" },
       { name: "description", content: "Автомобілі зі США під ключ. Твоє авто. Нова історія." },
-      { name: "author", content: "LUVE AVTO" },
-      { property: "og:title", content: "LUVE AVTO" },
+      { name: "author", content: "LUBE AVTO" },
+      { property: "og:title", content: "LUBE AVTO" },
       {
         property: "og:description",
         content: "Автомобілі зі США під ключ. Твоє авто. Нова історія.",

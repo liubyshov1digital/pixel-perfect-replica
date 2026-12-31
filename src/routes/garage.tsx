@@ -17,13 +17,13 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/garage")({
   head: () => ({
     meta: [
-      { title: "LUVE Гараж — твоє авто під контролем" },
+      { title: "LUBE Гараж — твоє авто під контролем" },
       {
         name: "description",
         content:
-          "Обрані авто, маршрут доставки, документи та підтримка в одному просторі LUVE Гараж.",
+          "Обрані авто, маршрут доставки, документи та підтримка в одному просторі LUBE Гараж.",
       },
-      { property: "og:title", content: "Твій LUVE Гараж" },
+      { property: "og:title", content: "Твій LUBE Гараж" },
       { property: "og:description", content: "Це не кабінет. Це твій гараж." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,7 +40,7 @@ function Garage() {
       <Header />
       <main className="garage-layout">
         <aside className="garage-sidebar">
-          <small>ТВІЙ LUVE ГАРАЖ</small>
+          <small>ТВІЙ LUBE ГАРАЖ</small>
           {[
             { t: "Мої авто", Icon: Car },
             { t: "Обрані", Icon: Heart },

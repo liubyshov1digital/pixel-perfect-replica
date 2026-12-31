@@ -30,5 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
-- The site uses TanStack Start, shared LUVE UI in src/components/luve.tsx and semantic dark/neon tokens in src/styles.css; keep source-site integrations distinct from clearly marked demo data so simulated auction and tracking information never looks live.
-- The home-page BMW animates the original image with scoped GSAP scroll effects and clipped headlight overlays, not three.js or a replacement car; reduced motion shows the fully revealed image without pinning.
+- The site uses TanStack Start, shared LUBE UI in src/components/luve.tsx and semantic dark/neon tokens in src/styles.css; keep source-site integrations distinct from clearly marked demo data so simulated auction and tracking information never looks live.
+- The home-page BMW uses the original image and initial subtle GSAP scroll motion, without three.js, shadow reveal, headlight overlays or pinning; reduced motion keeps the image still.

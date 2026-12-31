@@ -64,7 +64,7 @@ export const cars = [
 export function Brand() {
   return (
     <span className="brand">
-      LUVE<span className="brand-slash">//</span>
+      LUBE<span className="brand-slash">//</span>
       <span className="brand-avto">AVTO</span>
       <span className="brand-dot" />
     </span>
@@ -76,7 +76,7 @@ export function Header() {
   return (
     <>
       <header className="header">
-        <Link to="/" aria-label="LUVE AVTO — головна">
+        <Link to="/" aria-label="LUBE AVTO — головна">
           <Brand />
         </Link>
         <nav className="desktop-nav">
@@ -85,7 +85,7 @@ export function Header() {
           </Link>
           <a href="/#journey">Як це працює</a>
           <Link to="/services">Послуги</Link>
-          <Link to="/about">Про LUVE</Link>
+          <Link to="/about">Про LUBE</Link>
         </nav>
         <div className="header-actions">
           <button className="telegram-button" onClick={() => setTg(true)}>
@@ -95,7 +95,7 @@ export function Header() {
           </button>
           <Link className="garage-button" to="/garage">
             <UserRound size={16} />
-            <span>LUVE Гараж</span>
+            <span>LUBE Гараж</span>
             <ArrowUpRight size={15} />
           </Link>
           <button className="mobile-menu" aria-label="Відкрити меню" onClick={() => setMenu(!menu)}>
@@ -112,21 +112,21 @@ export function Header() {
             Послуги
           </Link>
           <Link to="/about" onClick={() => setMenu(false)}>
-            Про LUVE
+            Про LUBE
           </Link>
           <Link to="/garage" onClick={() => setMenu(false)}>
-            LUVE Гараж
+            LUBE Гараж
           </Link>
         </nav>
       )}
       <Dialog open={tg} onOpenChange={setTg}>
         <DialogContent>
-          <DialogTitle>LUVE у Telegram. Скоро.</DialogTitle>
+          <DialogTitle>LUBE у Telegram. Скоро.</DialogTitle>
           <DialogDescription>
             Бот ще в розробці. Тут можна буде отримувати нові лоти та стежити за доставкою авто.
           </DialogDescription>
           <Link to="/garage" className="primary-button" onClick={() => setTg(false)}>
-            Зазирнути в LUVE Гараж <ArrowRight size={17} />
+            Зазирнути в LUBE Гараж <ArrowRight size={17} />
           </Link>
         </DialogContent>
       </Dialog>
@@ -146,9 +146,9 @@ export function Footer() {
         <div className="footer-links">
           <Link to="/catalog">Автомобілі</Link>
           <Link to="/services">Послуги</Link>
-          <Link to="/garage">LUVE Гараж</Link>
+          <Link to="/garage">LUBE Гараж</Link>
         </div>
-        <small>© 2026 LUVE AVTO. Концепт нового досвіду.</small>
+        <small>© 2026 LUBE AVTO. Концепт нового досвіду.</small>
       </footer>
     </>
   );
@@ -290,7 +290,7 @@ export function Catalog({ full = false }: { full?: boolean }) {
             </div>
             <div className="car-info">
               <div className="verified">
-                <ShieldCheck size={12} /> ПЕРЕВІРЕНО LUVE
+                <ShieldCheck size={12} /> ПЕРЕВІРЕНО LUBE
               </div>
               <h3>{c.name}</h3>
               <div className="car-specs">
@@ -339,7 +339,7 @@ export function Catalog({ full = false }: { full?: boolean }) {
                 <Check size={16} /> Перевірка історії, доставка та оформлення — в одному місці.
               </p>
               <Link className="primary-button" to="/garage" onClick={() => setSelected(null)}>
-                Забронювати в LUVE Гараж <ArrowUpRight size={18} />
+                Забронювати в LUBE Гараж <ArrowUpRight size={18} />
               </Link>
               <a className="outline-button" href="/#calculator" onClick={() => setSelected(null)}>
                 Розрахувати доставку
