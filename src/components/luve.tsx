@@ -134,7 +134,9 @@ export function Header() {
             Бот ще в розробці. Тут можна буде отримувати нові лоти та стежити за доставкою авто.
           </DialogDescription>
           <Link to="/garage" className="primary-button" onClick={() => setTg(false)}>
-            Зазирнути в LUBE Гараж <ArrowRight size={17} />
+            <span className="button-label">
+              Зазирнути в LUBE Гараж <ArrowRight size={17} />
+            </span>
           </Link>
         </DialogContent>
       </Dialog>
@@ -352,7 +354,9 @@ export function Catalog({ full = false }: { full?: boolean }) {
                 <Check size={16} /> Перевірка історії, доставка та оформлення — в одному місці.
               </p>
               <Link className="primary-button" to="/garage" onClick={() => setSelected(null)}>
-                Забронювати в LUBE Гараж <ArrowUpRight size={18} />
+                <span className="button-label">
+                  Забронювати в LUBE Гараж <ArrowUpRight size={18} />
+                </span>
               </Link>
               <a className="outline-button" href="/#calculator" onClick={() => setSelected(null)}>
                 Розрахувати доставку

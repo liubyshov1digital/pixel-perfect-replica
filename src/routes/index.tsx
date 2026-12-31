@@ -119,7 +119,9 @@ function Home() {
             </p>
             <div className="hero-buttons">
               <Link to="/catalog" className="primary-button">
-                Знайти своє авто <ArrowUpRight size={20} />
+                <span className="button-label">
+                  Знайти своє авто <ArrowUpRight size={20} />
+                </span>
               </Link>
               <a href="#calculator" className="outline-button">
                 Розрахувати вартість <Plus size={19} />
@@ -297,7 +299,9 @@ function Home() {
               <strong>${estimateTurnkey(price).toLocaleString("en-US")}</strong>
             </div>
             <button className="primary-button" onClick={() => setCalc(true)}>
-              Розрахувати моє авто <ArrowUpRight size={19} />
+              <span className="button-label">
+                Розрахувати моє авто <ArrowUpRight size={19} />
+              </span>
             </button>
             {calc && (
               <p className="calc-result" role="status">
@@ -369,7 +373,9 @@ function Home() {
               Все в одному місці. Завжди поруч.
             </p>
             <Link className="primary-button" to="/garage">
-              Відкрити мій гараж <ArrowUpRight size={19} />
+              <span className="button-label">
+                Відкрити мій гараж <ArrowUpRight size={19} />
+              </span>
             </Link>
           </div>
           <div className="garage-preview">
@@ -448,7 +454,9 @@ function Home() {
             </h2>
           </div>
           <Link className="primary-button" to="/catalog">
-            Знайти своє авто <ArrowUpRight size={22} />
+            <span className="button-label">
+              Знайти своє авто <ArrowUpRight size={22} />
+            </span>
           </Link>
         </section>
       </main>

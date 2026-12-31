@@ -116,7 +116,9 @@ function Garage() {
                   доступні після підключення акаунтів.
                 </p>
                 <Link className="primary-button" to="/catalog">
-                  Перейти до каталогу <ArrowUpRight size={16} />
+                  <span className="button-label">
+                    Перейти до каталогу <ArrowUpRight size={16} />
+                  </span>
                 </Link>
               </div>
             </>
@@ -184,7 +186,9 @@ function Garage() {
               </button>
             ) : (
               <button className="primary-button" onClick={() => setSignin(true)}>
-                Увійти / Створити гараж <ArrowUpRight size={17} />
+                <span className="button-label">
+                  Увійти / Створити гараж <ArrowUpRight size={17} />
+                </span>
               </button>
             )}
           </div>

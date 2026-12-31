@@ -106,14 +106,16 @@ export function GarageAuth({
             </label>
           )}
           <button className="primary-button" type="submit" disabled={busy}>
-            {busy
-              ? "Зачекай…"
-              : mode === "signup"
-                ? "Створити гараж"
-                : mode === "reset"
-                  ? "Надіслати лист"
-                  : "Увійти"}
-            <ArrowUpRight size={17} />
+            <span className="button-label">
+              {busy
+                ? "Зачекай…"
+                : mode === "signup"
+                  ? "Створити гараж"
+                  : mode === "reset"
+                    ? "Надіслати лист"
+                    : "Увійти"}
+              <ArrowUpRight size={17} />
+            </span>
           </button>
           {notice && (
             <p className="auth-notice" role="status">

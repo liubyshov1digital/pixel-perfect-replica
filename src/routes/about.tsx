@@ -37,7 +37,9 @@ function About() {
             збираємо підбір, перевірку, доставку та супровід в один зрозумілий маршрут.
           </p>
           <Link className="primary-button" to="/catalog">
-            Знайти свою історію <ArrowUpRight size={18} />
+            <span className="button-label">
+              Знайти свою історію <ArrowUpRight size={18} />
+            </span>
           </Link>
         </div>
         <div className="services-grid">

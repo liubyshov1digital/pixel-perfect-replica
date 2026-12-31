@@ -11,8 +11,8 @@ function palette(button) {
   };
   const green = rgb('--primary');
   return button.classList.contains('primary-button')
-    ? { a: rgb('--primary-foreground'), b: rgb('--background') }
-    : { a: green.map(value => value * 0.42), b: green.map(value => value * 0.62) };
+    ? { a: rgb('--button-smoke'), b: rgb('--button-smoke') }
+    : { a: green, b: green };
 }
 const ss = (x) => (x <= 0.04 ? 0 : x >= 0.9 ? 1 : ((x - 0.04) / 0.86) ** 2 * (3 - 2 * ((x - 0.04) / 0.86)))
 
@@ -20,7 +20,7 @@ class Fluid {
   constructor(btn) {
     this.btn = btn
     this.colors = palette(btn)
-    this.power = btn.classList.contains('primary-button') ? 0.92 : 0.88
+    this.power = 1
     this.cv = document.createElement('canvas')
     this.cv.className = 'button-ink'
     this.cv.setAttribute('aria-hidden', 'true')
@@ -136,7 +136,7 @@ class Fluid {
       const a = ss(Math.min(1, this.da[k])), b = ss(Math.min(1, this.db[k]))
       const s = a + b + 1e-6 // помаранчевий дим у склі: жар і золото
       for (let c = 0; c < 3; c++) d[o + c] = (this.colors.a[c] * a + this.colors.b[c] * b) / s
-      d[o + 3] = Math.min(1, s) * 255 * this.power
+      d[o + 3] = Math.min(1, s * (this.btn.classList.contains('primary-button') ? 1.7 : 1)) * 255 * this.power
       o += 4
     }
     this.ctx.putImageData(img, 0, 0)

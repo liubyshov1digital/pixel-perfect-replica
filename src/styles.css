@@ -35,6 +35,7 @@
   --foreground: oklch(0.965 0 0);
   --primary: oklch(0.875 0.27 148);
   --primary-foreground: oklch(0.145 0 0);
+  --button-smoke: #000000;
   --card: oklch(0.19 0 0);
   --muted: oklch(0.22 0 0);
   --muted-foreground: oklch(0.63 0 0);
@@ -290,7 +291,10 @@ button {
   color: var(--foreground);
 }
 .outline-button:hover {
-  border-color: var(--foreground);
+  border-color: var(--primary);
+}
+.outline-button:focus-visible {
+  border-color: var(--primary);
 }
 .primary-button,
 .outline-button,
@@ -315,8 +319,17 @@ button {
 .inking > .button-ink {
   opacity: 1;
 }
-.primary-button.inking {
-  text-shadow: 0 0 2px var(--primary), 0 0 5px var(--primary);
+.primary-button > .button-label {
+  display: flex;
+  align-items: center;
+  justify-content: inherit;
+  gap: inherit;
+  width: 100%;
+  color: var(--primary);
+  mix-blend-mode: difference;
+}
+.button-label > svg {
+  flex-shrink: 0;
 }
 .primary-button:active:not(:disabled),
 .outline-button:active:not(:disabled),

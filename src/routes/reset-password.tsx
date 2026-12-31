@@ -73,7 +73,9 @@ function Reset() {
                 />
               </label>
               <button type="submit" className="primary-button" disabled={busy}>
-                {busy ? "Зачекай…" : "Зберегти пароль"}
+                <span className="button-label">
+                  {busy ? "Зачекай…" : "Зберегти пароль"}
+                </span>
               </button>
             </form>
           ) : (
