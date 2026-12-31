@@ -1,92 +1,71 @@
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { useRouterState } from "@tanstack/react-router";
-import hero from "@/assets/luve-hero.asset.json";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { ClientOnly, useRouterState } from "@tanstack/react-router";
+import { drivePose, type DrivePose } from "@/lib/drive-path";
 
-/** A decorative, scroll-driven layer. It never receives pointer or keyboard input. */
-function SectionDrive({ host, index }: { host: HTMLElement; index: number }) {
-  const vehicle = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
-  const forward = index % 2 === 0;
+const CarStage = lazy(() => import("@/components/car-stage"));
+
+const PARKED: DrivePose = {
+  x: -9999,
+  y: -9999,
+  length: 1,
+  heading: -1,
+  turn: 0,
+  opacity: 0,
+  blend: 0,
+};
+
+/**
+ * One decorative 3D car for the home page: parked in the hero, then driving through the
+ * blocks below it behind their content. It never receives pointer or keyboard input.
+ */
+function HomeDrive() {
+  const hero = useRef<HTMLElement | null>(null);
+  const sections = useRef<HTMLElement[]>([]);
+  const [still, setStill] = useState<boolean | null>(null);
+
   useEffect(() => {
-    let cancelled = false;
-    let dispose = () => {};
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (preference.matches) {
-      setReady(true);
-      return;
-    }
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([g, s]) => {
-      if (cancelled || !vehicle.current) return;
-      g.gsap.registerPlugin(s.ScrollTrigger);
-      const context = g.gsap.context(() => {
-        const distance = () => Math.max(0, host.clientWidth * 0.6);
-        g.gsap.fromTo(
-          vehicle.current,
-          { x: () => (forward ? -host.clientWidth * 0.2 : distance()), rotation: forward ? -2 : 2 },
-          {
-            x: () => (forward ? distance() : -host.clientWidth * 0.2),
-            rotation: forward ? 2 : -2,
-            ease: "none",
-            scrollTrigger: {
-              trigger: host,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      }, host);
-      dispose = () => context.revert();
-      setReady(true);
-    });
+    hero.current = document.querySelector<HTMLElement>("main .hero-car");
+    const found = Array.from(document.querySelectorAll<HTMLElement>("main > section:not(.hero)"));
+    found.forEach((section) => section.classList.add("background-drive-host"));
+    sections.current = found;
+    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     return () => {
-      cancelled = true;
-      dispose();
+      found.forEach((section) => section.classList.remove("background-drive-host"));
     };
-  }, [host, forward]);
-  return createPortal(
-    <div
-      className="background-drive"
-      aria-hidden="true"
-      data-testid={`background-drive-${index}`}
-      data-direction={forward ? "left-to-right" : "right-to-left"}
-      data-drive-ready={ready}
-    >
-      <div className="background-vehicle" ref={vehicle}>
-        <div className={forward ? "background-car-facing-right" : "background-car-facing-left"}>
-          <img src={hero.url} alt="" width={1792} height={1008} loading="lazy" />
-        </div>
-        <div className="background-road-glow" />
-      </div>
-    </div>,
-    host,
+  }, []);
+
+  const getPose = useCallback((): DrivePose => {
+    if (sections.current.length === 0) return PARKED;
+    const slot = hero.current?.getBoundingClientRect();
+    return drivePose({
+      width: window.innerWidth,
+      height: window.innerHeight,
+      scrollY: window.scrollY,
+      hero: slot
+        ? { left: slot.left, top: slot.top, width: slot.width, height: slot.height }
+        : null,
+      sections: sections.current.map((section) => {
+        const rect = section.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom };
+      }),
+      still: still === true,
+    });
+  }, [still]);
+
+  if (still === null) return null;
+  return (
+    <Suspense fallback={null}>
+      <CarStage getPose={getPose} still={still} />
+    </Suspense>
   );
 }
 
 export function BackgroundDrive() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const [hosts, setHosts] = useState<HTMLElement[]>([]);
-  useEffect(() => {
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "main > section:not(.hero), main > .page-intro, main .service-card, main > .garage-main",
-      ),
-    );
-    sections.forEach((section) => section.classList.add("background-drive-host"));
-    setHosts(sections);
-    return () => {
-      sections.forEach((section) => section.classList.remove("background-drive-host"));
-    };
-  }, [pathname]);
+  if (pathname !== "/") return null;
   return (
-    <>
-      {hosts
-        .filter((host) => host.isConnected)
-        .map((host, index) => (
-          <SectionDrive key={`${pathname}-${index}`} host={host} index={index} />
-        ))}
-    </>
+    <ClientOnly fallback={null}>
+      <HomeDrive />
+    </ClientOnly>
   );
 }

@@ -51,19 +51,6 @@ function Home() {
       if (cancelled) return;
       g.gsap.registerPlugin(s.ScrollTrigger);
       const ctx = g.gsap.context(() => {
-        g.gsap.to(".hero-car", {
-          y: 95,
-          x: () => -Math.min(window.innerWidth * 0.2, 230),
-          rotation: -3,
-          scale: 0.84,
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        });
         g.gsap.to(".hero-proof", {
           x: -80,
           opacity: 0,
@@ -148,17 +135,12 @@ function Home() {
             </div>
           </div>
           <div className="hero-car">
-            <img
-              src={hero.url}
-              alt="Графітовий BMW M4 з неоново-зеленою підсвіткою"
-              fetchPriority="high"
-            />
             <div className="car-annotation">
               <span className="annotation-point" />
               <div>
                 <small>ТВІЙ НАСТУПНИЙ?</small>
-                <strong>BMW M4 Competition</strong>
-                <span>2022 • 3.0 TwinPower Turbo</span>
+                <strong>Американська класика</strong>
+                <span>3D-модель • концепт</span>
               </div>
               <ArrowUpRight size={17} />
             </div>

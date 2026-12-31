@@ -31,4 +31,4 @@ use the editor.
 
 ## Project architecture
 - The site uses TanStack Start, shared LUVE UI in src/components/luve.tsx and semantic dark/neon tokens in src/styles.css; keep source-site integrations distinct from clearly marked demo data so simulated auction and tracking information never looks live.
-- The car concept currently uses an editorial generated image with GSAP scroll transforms, not a real 3D vehicle; any later Three.js rendering work must consult the 3d-game skill to avoid performance and rendering traps.
+- The home page car is a real three.js scene (React Three Fiber, src/components/car-stage.tsx, route maths in src/lib/drive-path.ts) built with the `3d-game` skill. Before any change to the car, its rendering or its performance, small fixes included, read that skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes that the obvious fix misses.

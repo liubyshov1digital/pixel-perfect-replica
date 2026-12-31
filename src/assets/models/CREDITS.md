@@ -1,0 +1,1 @@
+- sports-car.glb — "Toy Car" by Guido Odendahl and Eric Chadwick, Khronos glTF-Sample-Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar), CC0-1.0. Fabric base removed, body repainted graphite.
