@@ -11,7 +11,7 @@ function palette(button) {
   };
   const green = rgb('--primary');
   return button.classList.contains('primary-button')
-    ? { a: green, b: rgb('--foreground') }
+    ? { a: rgb('--primary-foreground'), b: rgb('--background') }
     : { a: green.map(value => value * 0.42), b: green.map(value => value * 0.62) };
 }
 const ss = (x) => (x <= 0.04 ? 0 : x >= 0.9 ? 1 : ((x - 0.04) / 0.86) ** 2 * (3 - 2 * ((x - 0.04) / 0.86)))
@@ -20,7 +20,7 @@ class Fluid {
   constructor(btn) {
     this.btn = btn
     this.colors = palette(btn)
-    this.power = btn.classList.contains('primary-button') ? 0.55 : 0.88 // головна кнопка — густіший жар
+    this.power = btn.classList.contains('primary-button') ? 0.92 : 0.88
     this.cv = document.createElement('canvas')
     this.cv.className = 'button-ink'
     this.cv.setAttribute('aria-hidden', 'true')

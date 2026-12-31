@@ -315,6 +315,9 @@ button {
 .inking > .button-ink {
   opacity: 1;
 }
+.primary-button.inking {
+  text-shadow: 0 0 2px var(--primary), 0 0 5px var(--primary);
+}
 .primary-button:active:not(:disabled),
 .outline-button:active:not(:disabled),
 .garage-button:active,
